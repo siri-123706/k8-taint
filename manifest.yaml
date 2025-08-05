@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taint
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    # imagePullPolicy: IfNotPresent # If the image already exists, lets say there is a update in image outside k8s i.e.,dockerhub. those image changes will not reflect here
+    imagePullPolicy:  Always # whether the image already exists even though if there is change in outside k8s i.e.,dockerhub.. those images changes will be reflected here.
+
